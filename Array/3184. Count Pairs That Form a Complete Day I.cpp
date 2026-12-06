@@ -1,0 +1,35 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+
+class Solution {
+public:
+    int countCompleteDayPairs(vector<int>& hours) {
+        int count = 0;
+        int n = hours.size();
+
+        for (int i = 0; i < n; i++) {
+            for (int j = i + 1; j < n; j++) {
+                if ((hours[i] + hours[j]) % 24 == 0) {
+                    count++;
+                }
+            }
+        }
+
+        return count;
+    }
+};
+
+int main() {
+    Solution s;
+    int n;
+    cin >> n;
+
+    vector<int> hours(n);
+    for (int i = 0; i < n; i++) {
+        cin >> hours[i];
+    }
+
+    cout << s.countCompleteDayPairs(hours);
+    return 0;
+}
