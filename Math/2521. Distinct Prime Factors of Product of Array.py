@@ -1,5 +1,5 @@
 class Solution(object):
-    def distinctPrimeFactors(self, nums):
+    def distinct_Prime_Factors(self, nums):
         primes = set()
 
         for num in nums:
